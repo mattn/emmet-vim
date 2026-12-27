@@ -22,7 +22,9 @@ function! emmet#lang#scss#toString(settings, current, type, inline, filters, ite
 
   let l:current_name = substitute(l:current.name, '\$$', l:itemno+1, '')
   if len(l:current.name) > 0
-    let l:str .= l:current_name
+    if !get(l:current, 'selector_without_type', 0)
+      let l:str .= l:current_name
+    endif
     let l:tmp = ''
     for l:attr in keys(l:current.attr)
       let l:val = l:current.attr[l:attr]

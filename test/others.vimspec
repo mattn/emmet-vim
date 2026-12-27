@@ -27,6 +27,15 @@ Describe others
   End
 
   Describe scss
+    It preserves class and ID selectors without a type selector
+      Assert Equals(ExpandWord('#nav>.item', 'scss'), "#nav {\n\t.item {\n\t\n\t}\n}\n")
+    End
+
+    It preserves an explicit type selector and omits an inferred one
+      Assert Equals(ExpandWord('a>.item', 'scss'), "a {\n\t.item {\n\t\n\t}\n}\n")
+      Assert Equals(ExpandWord('div.item>a', 'scss'), "div.item {\n\ta {\n\t\n\t}\n}\n")
+    End
+
     It expands import
       let res = ExpandInBuffer('@i$$$$', 'scss', '@import url();')
       Assert Equals(res, '@import url();')
@@ -115,6 +124,12 @@ Describe others
     It expands multi property group
       let res = ExpandInBuffer('{(bg+)+c$$$$}', 'scss', "{background: $$$$#fff url() 0 0 no-repeat;\ncolor: #000;}")
       Assert Equals(res, "{background: $$$$#fff url() 0 0 no-repeat;\ncolor: #000;}")
+    End
+  End
+
+  Describe less
+    It preserves a class selector without a type selector
+      Assert Equals(ExpandWord('.class>a', 'less'), ".class {\n\ta {\n\t\n\t}\n}\n")
     End
   End
 

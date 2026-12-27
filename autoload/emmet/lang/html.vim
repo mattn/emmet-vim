@@ -60,6 +60,7 @@ function! emmet#lang#html#parseIntoTree(abbr, type) abort
   endif
   if len(l:type) == 0 | let l:type = 'html' | endif
 
+  let l:stylesheet = emmet#getBaseType(l:type) ==# 'css'
   let l:indent = emmet#getIndentation(l:type)
   let l:pmap = {
   \'p': 'span',
@@ -116,6 +117,7 @@ function! emmet#lang#html#parseIntoTree(abbr, type) abort
     if len(l:str) == 0
       break
     endif
+    let l:selector_without_type = l:stylesheet && l:tag_name =~# '^[.#]'
     if l:tag_name =~# '^#'
       let l:attributes = l:tag_name . l:attributes
       let l:tag_name = ''
@@ -170,6 +172,9 @@ function! emmet#lang#html#parseIntoTree(abbr, type) abort
 
     let l:current.name = l:tag_name
     let l:current.important = l:important
+    if l:selector_without_type
+      let l:current.selector_without_type = 1
+    endif
 
     " aliases
     let l:aliases = emmet#getResource(l:type, 'aliases', {})
