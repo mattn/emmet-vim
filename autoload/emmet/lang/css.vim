@@ -54,6 +54,8 @@ function! emmet#lang#css#parseIntoTree(abbr, type) abort
             if l:token =~# '^[z]'
               " TODO
               let l:value .= substitute(l:v, '[^0-9.]*$', '', '')
+            elseif l:token ==# 'fw' && l:v =~# '^[0-9.]\+$'
+              let l:value .= l:v
             elseif l:v =~# 'em$'
               let l:value .= l:v
             elseif l:v =~# 'ex$'

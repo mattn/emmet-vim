@@ -6,6 +6,11 @@ Describe css
       Assert Equals(res, '{font-style: normal;}')
     End
 
+    It expands numeric font-weight unitless
+      let res = ExpandInBuffer('{fw600$$$$}', 'css', '{font-weight: 600;}')
+      Assert Equals(res, '{font-weight: 600;}')
+    End
+
     It expands float left with fc filter
       let res = ExpandInBuffer('{fl:l|fc$$$$}', 'css', '{float: left;}')
       Assert Equals(res, '{float: left;}')
